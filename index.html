@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SP5 Motor QR</title>
+
+<style>
+
+body{
+  background:#111;
+  color:#fff;
+  font-family:Arial;
+  padding:20px;
+}
+
+.card{
+  background:#1e1e1e;
+  border-radius:14px;
+  padding:20px;
+}
+
+p{
+  margin:8px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="app">
+
+Loading...
+
+</div>
+
+<script>
+
+
+const API =
+"https://script.google.com/macros/s/AKfycbxbPTxWmjo5rMffper-OefnFcZ4EgqyVchIED2bhcWyHObAibuCV9cM7wq9VrIMtOg8/exec?api=json";
+
+const params =
+new URLSearchParams(window.location.search);
+
+const id =
+params.get("id");
+
+fetch(API)
+
+.then(r=>r.json())
+
+.then(data=>{
+
+  const m =
+  data.find(x=>x.MotorAssetID===id);
+
+  if(!m){
+
+    document.getElementById("app")
+    .innerHTML =
+    "<h2>Motor Not Found</h2>";
+
+    return;
+  }
+
+  document.getElementById("app")
+  .innerHTML = `
+
+  <h1>⚙ ${m.MotorAssetID}</h1>
+
+  <p><b>Status:</b> ${m.CurrentStatus}</p>
+
+  <p><b>Location:</b> ${m.CurrentLocation}</p>
+
+  <p><b>Equipment:</b> ${m.CurrentEquipment}</p>
+
+  <hr>
+
+  <p><b>Manufacturer:</b> ${m.Manufacturer}</p>
+
+  <p><b>Serial No:</b> ${m.SerialNo}</p>
+
+  <p><b>Motor Type:</b> ${m.MotorType}</p>
+
+  <hr>
+
+  <p><b>KW:</b> ${m.KW}</p>
+
+  <p><b>HP:</b> ${m.HP}</p>
+
+  <p><b>Voltage:</b> ${m.Voltage}</p>
+
+  <p><b>RPM:</b> ${m.RPM}</p>
+
+  <p><b>Frame Size:</b> ${m.FrameSize}</p>
+
+  <p><b>Full Load Current:</b> ${m.FullLoadCurrent}</p>
+
+  ${
+    m.MotorType === "HT"
+
+    ?
+
+    `
+
+    <hr>
+
+    <p><b>Rotor Voltage:</b> ${m.RotorVolatage}</p>
+
+    <p><b>Rotor Current:</b> ${m.RotorCurrent}</p>
+
+    <p><b>Stator Connection:</b> ${m.StaturConnection}</p>
+
+    <p><b>Rotor Connection:</b> ${m.RotorConnection}</p>
+
+    `
+
+    :
+
+    ""
+
+  }
+
+  <hr>
+
+  <p><b>Bearing DE:</b> ${m.BearingDE}</p>
+
+  <p><b>Bearing NDE:</b> ${m.BearingNDE}</p>
+
+  <hr>
+
+  <p><b>Remarks:</b> ${m.Remarks}</p>
+
+  `;
+
+})
+
+.catch(err=>{
+
+  document.getElementById("app")
+  .innerHTML =
+  "<h2>Data Load Error</h2>";
+
+  console.log(err);
+
+});
+
+
+</script>
+
+</body>
+
+</html>
+
